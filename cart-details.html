@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="dripson.css">
+    <style>
+        .cart-details {
+            max-width: 700px;
+            margin: 2rem auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            padding: 2rem;
+        }
+        .cart-details h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .cart-list {
+            list-style: none;
+            padding: 0;
+        }
+        .cart-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+        .cart-list img {
+            width: 80px;
+            border-radius: 8px;
+        }
+        .cart-total {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-top: 2rem;
+        }
+        .back-btn {
+            display: inline-block;
+            background: #ff5733;
+            color: #fff;
+            padding: 0.7rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="cart-details">
+        <h2>Your Cart</h2>
+        <ul class="cart-list" id="cart-list"></ul>
+        <div class="cart-total" id="cart-total"></div>
+        <a href="homepage.html" class="back-btn">Back to Shop</a>
+    </div>
+    <script>
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const cartList = document.getElementById('cart-list');
+        const cartTotalDiv = document.getElementById('cart-total');
+        let total = 0;
+        if(cart.length > 0) {
+            cart.forEach(product => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}">
+                    <div>
+                        <strong>${product.name}</strong><br>
+                        Quantity: ${product.quantity}<br>
+                        Price: #${product.price} each<br>
+                        Total: #${product.price * product.quantity}
+                    </div>
+                `;
+                cartList.appendChild(li);
+                total += product.price * product.quantity;
+            });
+            cartTotalDiv.textContent = `Total: #${total.toFixed(2)}`;
+        } else {
+            cartList.innerHTML = '<li>Your cart is empty.</li>';
+            cartTotalDiv.textContent = '';
+        }
+    </script>
+</body>
+</html>

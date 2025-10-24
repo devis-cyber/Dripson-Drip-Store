@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</title>
+    <link rel="stylesheet" href="dripson.css">
+    <style>
+        .product-details {
+            max-width: 500px;
+            margin: 2rem auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            padding: 2rem;
+            text-align: center;
+        }
+        .product-details img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        .product-details h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .product-details p {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        .back-btn {
+            display: inline-block;
+            background: #ff5733;
+            color: #fff;
+            padding: 0.7rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="product-details" id="product-details"></div>
+    <a href="homepage.html" class="back-btn">Back to Shop</a>
+    <script>
+        // Get product info from localStorage
+        const product = JSON.parse(localStorage.getItem('selectedProduct'));
+        const detailsDiv = document.getElementById('product-details');
+        if(product) {
+            detailsDiv.innerHTML = `
+                <img src="${product.image}" alt="${product.title}">
+                <h2>${product.title}</h2>
+                <p>Price: #${product.price}</p>
+                <p>${product.description || ''}</p>
+            `;
+        } else {
+            detailsDiv.innerHTML = '<p>No product selected.</p>';
+        }
+    </script>
+</body>
+</html>
